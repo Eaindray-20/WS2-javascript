@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Exercises</title>
+</head>
+<body>
+
+    <h1>DOM Exercises</h1>
+
+    <!-- Output areas -->
+    <p id="confirmResult"></p>
+    <img id="randomImage" width="200">
+
+    <script>
+        // =========================
+        // 1. document.write
+        // =========================
+        document.write("Hello, this is my first DOM manipulation exercise.<br><br>");
+
+
+        // =========================
+        // 2. Repeating Text Function
+        // =========================
+        function repeatingText(text) {
+            for (let i = 0; i < 30; i++) {
+                document.write(text + "<br>");
+            }
+        }
+
+        // Call the function
+        repeatingText("This text is repeated 30 times");
+
+
+        // =========================
+        // 3. Conditional Location
+        // =========================
+        if (navigator.userAgent.includes("Mozilla")) {
+            console.log("Mozilla browser detected");
+            // Redirect (uncomment to activate)
+            // location.href = "https://www.bbc.co.uk";
+        }
+
+
+        // =========================
+        // 4. Confirmation Dialog
+        // =========================
+        let isStudent = confirm("Are you a student?");
+        document.getElementById("confirmResult").innerHTML =
+            "Are you a student? " + isStudent;
+
+
+        // =========================
+        // 5. Random Image
+        // =========================
+        let images = [
+            "https://via.placeholder.com/200?text=Image1",
+            "https://via.placeholder.com/200?text=Image2",
+            "https://via.placeholder.com/200?text=Image3"
+        ];
+
+        let randomIndex = Math.floor(Math.random() * images.length);
+
+        document.getElementById("randomImage").src = images[randomIndex];
+
+    </script>
+
+</body>
+</html>
